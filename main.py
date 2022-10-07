@@ -1,4 +1,5 @@
 from pyrogram import Client, filters
+from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from json import load
 import logging
 
@@ -17,8 +18,11 @@ client = Client(
 
 @client.on_message(filters.command('start') & filters.private)
 async def start(client, message):
-    await message.reply('Benvenuto al bot del MIT!\nIo sono Mitto!')
+    tastiera = [
+        [InlineKeyboardButton(text='🌐 Liceo Meli', url="https://liceomeli.edu.it"), InlineKeyboardButton(text='🌐 I Ragazzi Del MIT', url="http://iragazzidelmit.altervista.org/")]
+    ]
+    await message.reply_text('👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!', reply_markup=InlineKeyboardMarkup(tastiera), disable_web_page_preview=True)
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
-    client.run()
+    client.run()    
