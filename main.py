@@ -3,6 +3,11 @@ from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from json import load
 import logging
 
+tastiera = [
+    [InlineKeyboardButton(text='🧑‍💻 Riguardo il MIT', callback_data='Riguardo il MIT')],
+    [InlineKeyboardButton(text='🌐 Liceo Meli', url="https://liceomeli.edu.it"), InlineKeyboardButton(text='🌐 I Ragazzi Del MIT', url="http://iragazzidelmit.altervista.org/")]
+]
+
 with open("secrets.json", 'r') as secrets:
     segreti = load(secrets)
     api_id = segreti['api_id']
@@ -18,11 +23,21 @@ client = Client(
 
 @client.on_message(filters.command('start') & filters.private)
 async def start(client, message):
-    tastiera = [
-        [InlineKeyboardButton(text='🌐 Liceo Meli', url="https://liceomeli.edu.it"), InlineKeyboardButton(text='🌐 I Ragazzi Del MIT', url="http://iragazzidelmit.altervista.org/")]
-    ]
     await message.reply_text('👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!', reply_markup=InlineKeyboardMarkup(tastiera), disable_web_page_preview=True)
+
+@client.on_callback_query()
+async def on_callback_query(client, callback):
+    if callback.data == "Riguardo il MIT":
+        testo = """
+            Ciao!
+        """
+        bottoni = [
+            [InlineKeyboardButton(text='Pagina 2', callback_data="Pagina 2")],
+            [InlineKeyboardButton(text='Menu', callback_data="Menu")]
+        ]
+        await callback.edit_message_text(testo, reply_markup=InlineKeyboardMarkup(bottoni))
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
-    client.run()    
+    client.run()  
+   
