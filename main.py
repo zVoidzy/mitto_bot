@@ -4,7 +4,7 @@ from json import load
 import logging
 
 tastiera = [
-    [InlineKeyboardButton(text='🧑‍💻 Riguardo il MIT', callback_data='Riguardo il MIT')],
+    [InlineKeyboardButton(text='🧑‍💻 Riguardo il MIT', callback_data='Riguardo il MIT'), InlineKeyboardButton(text="👨‍🏫 Studiare al MIT", callback_data="Studiare al MIT")],
     [InlineKeyboardButton(text='🌐 Liceo Meli', url="https://liceomeli.edu.it"), InlineKeyboardButton(text='🌐 I Ragazzi Del MIT', url="http://iragazzidelmit.altervista.org/")]
 ]
 
@@ -46,10 +46,16 @@ async def on_callback_query(client, callback):
         await callback.edit_message_text(text=pagine[1], reply_markup=InlineKeyboardMarkup(bottoni))
     elif callback.data == "Pagina 2":
         bottoni = [
-            [InlineKeyboardButton(text='⬅️ Pagina Precedente', callback_data="Riguardo il MIT"), InlineKeyboardButton(text="Pagina 3", callback_data="Pagina 3")],
+            [InlineKeyboardButton(text='⬅️ Pagina Precedente', callback_data="Riguardo il MIT")],
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
         await callback.edit_message_text(text=pagine[2], reply_markup=InlineKeyboardMarkup(bottoni))
+    elif callback.data == "Studiare al MIT":
+        bottoni = [
+            [InlineKeyboardButton(text="Pagina 4", callback_data="Pagina 4")],
+            [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
+        ]
+        await callback.edit_message_text(text=pagine[3], reply_markup=InlineKeyboardMarkup(bottoni))
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
