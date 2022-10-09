@@ -40,10 +40,16 @@ async def on_callback_query(client, callback):
         await callback.edit_message_text('👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!', reply_markup=InlineKeyboardMarkup(tastiera), disable_web_page_preview=True)
     elif callback.data == "Riguardo il MIT":
         bottoni = [
-            [InlineKeyboardButton(text='Pagina 2', callback_data="Pagina 2")],
-            [InlineKeyboardButton(text='Menu', callback_data="Menu")]
+            [InlineKeyboardButton(text='📖 Competenze fornite dal corso', callback_data="Pagina 2")],
+            [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
         await callback.edit_message_text(text=pagine[1], reply_markup=InlineKeyboardMarkup(bottoni))
+    elif callback.data == "Pagina 2":
+        bottoni = [
+            [InlineKeyboardButton(text='⬅️ Pagina Precedente', callback_data="Riguardo il MIT"), InlineKeyboardButton(text="Pagina 3", callback_data="Pagina 3")],
+            [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
+        ]
+        await callback.edit_message_text(text=pagine[2], reply_markup=InlineKeyboardMarkup(bottoni))
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
