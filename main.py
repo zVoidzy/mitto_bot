@@ -19,8 +19,7 @@ with open("pagine.json") as testidata:
     testi = load(testidata)
     pagine = [-1]
     for pagina, testo in testi.items():
-        pagine.append(testo)
-    
+        pagine.append(testo) 
 
 client = Client(
     "mitto",
@@ -38,7 +37,8 @@ async def start(client, message):
 @client.on_callback_query()
 async def on_callback_query(client, callback):
     if callback.data == "Menu":
-        await callback.edit_message_text('👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!', reply_markup=InlineKeyboardMarkup(tastiera), disable_web_page_preview=True)
+        await callback.message.delete()
+        await client.send_message(chat_id=callback.message.chat.id, text='👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!', reply_markup=InlineKeyboardMarkup(tastiera), disable_web_page_preview=True)
     elif callback.data == "Riguardo il MIT":
         bottoni = [
             [InlineKeyboardButton(text='📖 Competenze fornite dal corso', callback_data="Pagina 2")],
@@ -56,7 +56,8 @@ async def on_callback_query(client, callback):
             [InlineKeyboardButton(text="Pagina 4", callback_data="Pagina 4")],
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
-        await callback.edit_message_text(text=pagine[3], reply_markup=InlineKeyboardMarkup(bottoni))
+        await callback.message.delete()
+        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[3], reply_markup=InlineKeyboardMarkup(bottoni))
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
