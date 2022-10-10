@@ -6,12 +6,14 @@ Funzioni
 -----
 
 Il bot Mitto ha, tra le sue funzioni:
-* Avere facilmente accesso ad i vari link dei siti web ufficiali del MIT
+
+* Avere facilmente accesso ai vari link dei siti web ufficiali del MIT
 * Offrire informazioni sugli obiettivi del corso
-* Offrire informazioni sulle modalità di apprendimento che offre questo corso
+* Offrire informazioni sulle modalità di apprendimento che vengono offerte
 
 Programmi utilizzati
 -----
 Per creare questo bot abbiamo utilizzato:
+
 * Il linguaggio di programmazione [Python 3.10](https://python.org)
 * [Pyrogram](https://github.com/pyrogram/pyrogram), una libreria di Python che ci ha permesso di comunicare con facilità con Telegram
