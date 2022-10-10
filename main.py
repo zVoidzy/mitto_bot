@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 from pyrogram import Client, filters
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from json import load
