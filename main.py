@@ -48,7 +48,7 @@ async def on_callback_query(client, callback):
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
         await callback.message.delete()
-        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[1], reply_markup=InlineKeyboardMarkup(bottoni))
+        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/BB8.png", caption=pagine[1], reply_markup=InlineKeyboardMarkup(bottoni))
     elif callback.data == "Pagina 2":
         bottoni = [
             [InlineKeyboardButton(text='⬅️ Pagina Precedente', callback_data="Riguardo il MIT")],
