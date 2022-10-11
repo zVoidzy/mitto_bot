@@ -9,7 +9,8 @@ PATH = dirname(__file__)
 
 tastiera = [
     [InlineKeyboardButton(text='🧑‍💻 Riguardo il MIT', callback_data='Riguardo il MIT'), InlineKeyboardButton(text="👨‍🏫 Studiare al MIT", callback_data="Studiare al MIT")],
-    [InlineKeyboardButton(text='🌐 Liceo Meli', url="https://liceomeli.edu.it"), InlineKeyboardButton(text='🌐 I Ragazzi Del MIT', url="http://iragazzidelmit.altervista.org/")]
+    [InlineKeyboardButton(text='🌐 Liceo Meli', url="https://liceomeli.edu.it"), InlineKeyboardButton(text='🌐 I Ragazzi Del MIT', url="http://iragazzidelmit.altervista.org/")],
+    [InlineKeyboardButton(text='🔧 Informazioni tecniche', callback_data="Informazioni")]
 ]
 
 with open("secrets.json", 'r') as secrets:
@@ -70,6 +71,11 @@ async def on_callback_query(client, callback):
         ]
         await callback.message.delete()
         await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/apprendimento collaborativo.jpeg", caption=pagine[4], reply_markup=InlineKeyboardMarkup(bottoni))
+    elif callback.data == "Informazioni":
+        bottoni [
+            [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
+        ]
+        await callback.edit_message_text(text="Per realizzare questo bot abbiamo usato:\n•🐍[Python 3.10](Python.org]\n•🔥[Pyrogram](https://docs.pyrogram.org)", reply_markup=InlineKeyboardMarkup(bottoni))
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
