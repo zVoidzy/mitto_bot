@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from pyrogram import Client, filters
-from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup, InputMediaPhoto
+from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from json import load
 import logging
 from os.path import dirname
@@ -40,25 +40,29 @@ async def start(client, message):
 @app.on_callback_query()
 async def on_callback_query(client, callback):
     if callback.data == "Menu":
-        await callback.edit_message_media(media=InputMediaPhoto(media=None, caption='👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!'), reply_markup=InlineKeyboardMarkup(tastiera))
+        await callback.message.delete()
+        await client.send_message(chat_id=callback.message.chat.id, text='👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!', reply_markup=InlineKeyboardMarkup(tastiera), disable_web_page_preview=True)
     elif callback.data == "Riguardo il MIT":
         bottoni = [
             [InlineKeyboardButton(text='📖 Competenze fornite dal corso', callback_data="Pagina 2")],
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
-        await callback.edit_message_media(media=InputMediaPhoto(media=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[1]), reply_markup=InlineKeyboardMarkup(bottoni))
+        await callback.message.delete()
+        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[1], reply_markup=InlineKeyboardMarkup(bottoni))
     elif callback.data == "Pagina 2":
         bottoni = [
             [InlineKeyboardButton(text='⬅️ Pagina Precedente', callback_data="Riguardo il MIT")],
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
-        await callback.edit_message_media(media=InputMediaPhoto(media=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[2]), reply_markup=InlineKeyboardMarkup(bottoni))
+        await callback.message.delete()
+        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[2], reply_markup=InlineKeyboardMarkup(bottoni))
     elif callback.data == "Studiare al MIT":
         bottoni = [
             [InlineKeyboardButton(text="Pagina 4", callback_data="Pagina 4")],
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
-        await callback.edit_message_media(media=InputMediaPhoto(media=f'{PATH}/immagini/studiare_al_mit.jpeg', caption=pagine[3]), reply_markup=InlineKeyboardMarkup(bottoni))
+        await callback.message.delete()
+        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[3], reply_markup=InlineKeyboardMarkup(bottoni))
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
