@@ -75,7 +75,7 @@ async def on_callback_query(client, callback):
         bottoni = [
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
-        await callback.edit_message_text(text="Per realizzare questo bot abbiamo usato:\n•🐍[Python 3.10](https://python.org)\n•🔥[Pyrogram](https://docs.pyrogram.org)", reply_markup=InlineKeyboardMarkup(bottoni), disable_web_page_preview=True)
+        await callback.edit_message_text(text="Per realizzare questo bot abbiamo usato:\n•🐍 [Python 3.10](https://python.org)\n•🔥 [Pyrogram](https://docs.pyrogram.org)", reply_markup=InlineKeyboardMarkup(bottoni), disable_web_page_preview=True)
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
