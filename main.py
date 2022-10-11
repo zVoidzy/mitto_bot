@@ -47,13 +47,15 @@ async def on_callback_query(client, callback):
             [InlineKeyboardButton(text='📖 Competenze fornite dal corso', callback_data="Pagina 2")],
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
-        await callback.edit_message_text(text=pagine[1], reply_markup=InlineKeyboardMarkup(bottoni))
+        await callback.message.delete()
+        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[1], reply_markup=InlineKeyboardMarkup(bottoni))
     elif callback.data == "Pagina 2":
         bottoni = [
             [InlineKeyboardButton(text='⬅️ Pagina Precedente', callback_data="Riguardo il MIT")],
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
-        await callback.edit_message_text(text=pagine[2], reply_markup=InlineKeyboardMarkup(bottoni))
+        await callback.message.delete()
+        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/studiare_al_mit.jpeg", text=pagine[2], reply_markup=InlineKeyboardMarkup(bottoni))
     elif callback.data == "Studiare al MIT":
         bottoni = [
             [InlineKeyboardButton(text="Pagina 4", callback_data="Pagina 4")],
