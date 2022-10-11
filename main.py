@@ -69,7 +69,7 @@ async def on_callback_query(client, callback):
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
         await callback.message.delete()
-        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[4], reply_markup=InlineKeyboardMarkup(bottoni))
+        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/apprendimento collaborativo.jpeg", caption=pagine[4], reply_markup=InlineKeyboardMarkup(bottoni))
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
