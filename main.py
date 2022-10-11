@@ -40,7 +40,7 @@ async def start(client, message):
 @app.on_callback_query()
 async def on_callback_query(client, callback):
     if callback.data == "Menu":
-        await callback.edit_message_media(media=InputMediaPhoto(media=None, caption='👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!'), reply_markup=InlineKeyboardMarkup(bottoni))
+        await callback.edit_message_media(media=InputMediaPhoto(media=None, caption='👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!'), reply_markup=InlineKeyboardMarkup(tastiera))
     elif callback.data == "Riguardo il MIT":
         bottoni = [
             [InlineKeyboardButton(text='📖 Competenze fornite dal corso', callback_data="Pagina 2")],
