@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from pyrogram import Client, filters
-from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
+from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup, InputMediaPhoto
 from json import load
 import logging
 from os.path import dirname
@@ -54,8 +54,7 @@ async def on_callback_query(client, callback):
             [InlineKeyboardButton(text='⬅️ Pagina Precedente', callback_data="Riguardo il MIT")],
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
-        await callback.message.delete()
-        await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[2], reply_markup=InlineKeyboardMarkup(bottoni))
+        await callback.edit_message_media(media=InputMediaPhoto(media=f"{PATH}/immagini/studiare_al_mit.jpeg", caption=pagine[2]), reply_markup=InlineKeyboardMarkup(bottoni))
     elif callback.data == "Studiare al MIT":
         bottoni = [
             [InlineKeyboardButton(text="Pagina 4", callback_data="Pagina 4")],
