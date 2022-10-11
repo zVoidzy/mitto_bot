@@ -72,7 +72,7 @@ async def on_callback_query(client, callback):
         await callback.message.delete()
         await client.send_photo(chat_id=callback.message.chat.id, photo=f"{PATH}/immagini/apprendimento collaborativo.jpeg", caption=pagine[4], reply_markup=InlineKeyboardMarkup(bottoni))
     elif callback.data == "Informazioni":
-        bottoni [
+        bottoni = [
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
         await callback.edit_message_text(text="Per realizzare questo bot abbiamo usato:\n•🐍[Python 3.10](Python.org]\n•🔥[Pyrogram](https://docs.pyrogram.org)", reply_markup=InlineKeyboardMarkup(bottoni))
