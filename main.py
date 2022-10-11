@@ -24,20 +24,20 @@ with open("pagine.json") as testidata:
     for pagina, testo in testi.items():
         pagine.append(testo) 
 
-client = Client(
+app = Client(
     "mitto",
     api_id=api_id,
     api_hash=api_hash,
     bot_token=bot_token
 )
 
-@client.on_message(filters.command('start') & filters.private)
+@app.on_message(filters.command('start') & filters.private)
 async def start(client, message):
     user = message.from_user
     logging.info(f"{user.id} {user.first_name} {user.last_name} (@{user.username}): /start")
     await message.reply_text('👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!', reply_markup=InlineKeyboardMarkup(tastiera), disable_web_page_preview=True)
 
-@client.on_callback_query()
+@app.on_callback_query()
 async def on_callback_query(client, callback):
     if callback.data == "Menu":
         await callback.message.delete()
@@ -66,5 +66,5 @@ async def on_callback_query(client, callback):
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
-    client.run()  
+    app.run()  
    
