@@ -3,6 +3,9 @@ from pyrogram import Client, filters
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 from json import load
 import logging
+from os.path import dirname
+
+PATH = dirname(__file__)
 
 tastiera = [
     [InlineKeyboardButton(text='🧑‍💻 Riguardo il MIT', callback_data='Riguardo il MIT'), InlineKeyboardButton(text="👨‍🏫 Studiare al MIT", callback_data="Studiare al MIT")],
