@@ -75,7 +75,7 @@ async def on_callback_query(client, callback):
         bottoni = [
             [InlineKeyboardButton(text="🔙 Torna all'inizio", callback_data="Menu")]
         ]
-        await callback.edit_message_text(text="Per realizzare questo bot abbiamo usato:\n•🐍 [Python 3.10](https://python.org)\n•🔥 [Pyrogram](https://docs.pyrogram.org)", reply_markup=InlineKeyboardMarkup(bottoni), disable_web_page_preview=True)
+        await callback.edit_message_text(text="❓ Perchè Telegram?\nAbbiamo deciso di usare proprio Telegram al posto di altri servizi di messagistica, anche più utilizzati perchè nessuno di questi è riuscito a eguagliare il livello di supporto che ha Telegram nei confronti dei bot.\n\nPer realizzare questo bot abbiamo usato:\n•🐍 Il linguaggio di programmazione [Python](https://python.org)\n•🔥 La libreria [Pyrogram](https://docs.pyrogram.org), che ha permesso al nostro bot di comunicare con Telegram con facilità", reply_markup=InlineKeyboardMarkup(bottoni), disable_web_page_preview=True)
 
 if __name__ == "__main__": 
     logging.basicConfig(level=logging.INFO)
