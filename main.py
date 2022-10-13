@@ -37,7 +37,7 @@ app = Client(
 async def start(client, message):
     user = message.from_user
     logging.info(f"{user.id} {user.first_name} {user.last_name} (@{user.username}): /start")
-    await message.reply_text('👋 Benvenuto al bot del MIT!\n🤖Io sono Mitto!', reply_markup=InlineKeyboardMarkup(tastiera), disable_web_page_preview=True)
+    await message.reply_text('👋 Benvenuto al bot del MIT!\n🤖 Io sono Mitto!\n\n⬇ Premi un bottone per iniziare', reply_markup=InlineKeyboardMarkup(tastiera), disable_web_page_preview=True)
 
 @app.on_callback_query()
 async def on_callback_query(client, callback):
