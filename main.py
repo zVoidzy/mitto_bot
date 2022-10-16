@@ -9,9 +9,9 @@ from pyrogram.errors import BadRequest
 PATH = dirname(__file__)
 
 tastiera = [
+    [InlineKeyboardButton(text='🔧 Introduzione', callback_data="Informazioni")],
     [InlineKeyboardButton(text='🧑‍💻 Riguardo il MIT', callback_data='Riguardo il MIT'), InlineKeyboardButton(text="👨‍🏫 Studiare al MIT", callback_data="Studiare al MIT")],
-    [InlineKeyboardButton(text='🌐 Liceo Meli', url="https://liceomeli.edu.it"), InlineKeyboardButton(text='🌐 I Ragazzi Del MIT', url="http://iragazzidelmit.altervista.org/")],
-    [InlineKeyboardButton(text='🔧 Informazioni tecniche', callback_data="Informazioni")]
+    [InlineKeyboardButton(text='🌐 Liceo Meli', url="https://liceomeli.edu.it"), InlineKeyboardButton(text='🌐 I Ragazzi Del MIT', url="http://iragazzidelmit.altervista.org/")]
 ]
 
 with open("secrets.json", 'r') as secrets:
