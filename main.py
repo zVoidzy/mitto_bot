@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 from pyrogram import Client, filters
 from pyrogram.types import InlineKeyboardButton, InlineKeyboardMarkup
-from json import load
+from json import load, dump
 import logging
+from time import sleep
 from os.path import dirname
-from pyrogram.errors import BadRequest  
+from pyrogram.errors import BadRequest 
+from argparse import ArgumentParser 
 
+CLEAR = "\033[H\033[J"
 PATH = dirname(__file__)
+PARSER = ArgumentParser(description="Bot di telegram del MIT del Liceo Meli")
+
+PARSER.add_argument("-c", "--config", action="store_true", help="Rigenera il file di configurazione, consigliato in caso di errori", )
+
+args = PARSER.parse_args()
 
 tastiera = [
     [InlineKeyboardButton(text='🔧 Introduzione', callback_data="Informazioni")],
@@ -14,11 +22,38 @@ tastiera = [
     [InlineKeyboardButton(text='🌐 Liceo Meli', url="https://liceomeli.edu.it"), InlineKeyboardButton(text='🌐 I Ragazzi Del MIT', url="http://iragazzidelmit.altervista.org/")]
 ]
 
-with open("secrets.json", 'r') as secrets:
-    segreti = load(secrets)
-    api_id = segreti['api_id']
-    api_hash = segreti['api_hash']
-    bot_token = segreti['bot_token']
+def gen_config():
+    if input("Non ho trovato un file per la gestione delle credenziali o è stata richiesta la sua rigenerazione, crearlo ora? (Y/n) ").lower() in ["", "y", "s"]:
+        print("Per avere le informazioni riguardo l'accesso alle API di Telegram, vai su https://me.telegram.org")
+        api_id = int(input(" > Inserisci il tuo API ID: "))
+        api_hash = input(" > Inserisci il tuo API Hash: ")
+        print(CLEAR)
+        print("Scrivi a @BotFather su Telegram per creare il tuo bot, poi inserisci il codice API")
+        bot_token = input(" > Inserisci il token di accesso al bot: ")
+        with open("secrets.json", 'w') as secrets:
+            info = {
+                "api_id":api_id,
+                "api_hash":api_hash,
+                "bot_token":bot_token
+            }
+            dump(info, secrets)
+        return api_id, api_hash, bot_token
+
+    else:
+        exit()
+if args.config:
+    api_id, api_hash, bot_token = gen_config()
+else:
+    try:
+        with open("secrets.json", 'r') as secrets:
+
+            segreti = load(secrets)
+            api_id = segreti['api_id']
+            api_hash = segreti['api_hash']
+            bot_token = segreti['bot_token']
+    except FileNotFoundError:
+        api_id, api_hash, bot_token = gen_config()
+            
 
 with open("pagine.json") as testidata:
     testi = load(testidata)
@@ -82,6 +117,9 @@ async def on_callback_query(client, callback):
             pass
 
 if __name__ == "__main__": 
+    print(CLEAR)
+    print("Si ricorda che si può rigenerare il file di configurazione in caso di errori attraverso il flag --config")
+    sleep(5)
     logging.basicConfig(level=logging.INFO)
     app.run()  
    
